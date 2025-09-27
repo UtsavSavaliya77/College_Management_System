@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Login System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        form {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .radio-group {
+            margin: 10px 0;
+        }
+        .radio-group label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the University System</h1>
+    <form method="POST" action="{{ url_for('handle_choice') }}">
+        <div class="radio-group">
+            <label>
+                <input type="radio" name="choice" value="student" required> Student Login
+            </label>
+            <label>
+                <input type="radio" name="choice" value="faculty" required> Faculty Login
+            </label>
+            <label>
+                <input type="radio" name="choice" value="hod" required> HOD Login
+            </label>
+            <label>
+                <input type="radio" name="choice" value="admission" required> Head of Admission Login
+            </label>
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

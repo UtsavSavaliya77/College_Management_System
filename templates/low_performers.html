@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low Performers Notification Report</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .success-row { background-color: #dff0d8; }
+        .failed-row { background-color: #f2dede; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2>Low Performers Notification Report</h2>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4>Notification Summary</h4>
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Total Low Performers</th>
+                                <td class="text-danger">{{ low_performers|length }}</td>
+                            </tr>
+                            <tr>
+                                <th>Notifications Sent</th>
+                                <td class="text-success">{{ notifications_sent|length }}</td>
+                            </tr>
+                            <tr>
+                                <th>Notifications Failed</th>
+                                <td class="text-danger">{{ notifications_failed|length }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                {% if low_performers %}
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h4>Low Performers Details</h4>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Student Email</th>
+                                    <th>Score</th>
+                                    <th>Percentage</th>
+                                    <th>Notification Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in low_performers %}
+                                <tr class="
+                                    {% set notification_sent = notifications_sent|selectattr('student_email', 'equalto', student.student_email)|list %}
+                                    {% set notification_failed = notifications_failed|selectattr('student_email', 'equalto', student.student_email)|list %}
+                                    
+                                    {% if notification_sent %}success-row
+                                    {% elif notification_failed %}failed-row
+                                    {% endif %}
+                                ">
+                                    <td>{{ student.student_name }}</td>
+                                    <td>{{ student.student_email }}</td>
+                                    <td>{{ student.score }}</td>
+                                    <td>{{ student.percentage }}%</td>
+                                    <td>
+                                        {% if notification_sent %}
+                                            <span class="badge badge-success">Notification Sent</span>
+                                        {% elif notification_failed %}
+                                            <span class="badge badge-danger">Notification Failed</span>
+                                            <small>({{ notification_failed[0].reason }})</small>
+                                        {% else %}
+                                            <span class="badge badge-warning">Pending</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if notifications_failed %}
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h4>Failed Notifications Details</h4>
+                        <table class="table table-striped table-danger">
+                            <thead>
+                                <tr>
+                                    <th>Student Email</th>
+                                    <th>Parent Email</th>
+                                    <th>Reason for Failure</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for notification in notifications_failed %}
+                                <tr>
+                                    <td>{{ notification.student_email }}</td>
+                                    <td>{{ notification.parent_email }}</td>
+                                    <td>{{ notification.reason }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="mt-4">
+                    <a href="{{ url_for('faculty_dashboard') }}" class="btn btn-secondary">
+                        Return to Faculty Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Faculty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .nav-link {
+            color: #1a73e8;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: #1a73e8;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1557b0;
+        }
+
+        .faculty-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faculty-table th {
+            background-color: #f8fafc;
+            color: #4a5568;
+            font-weight: 500;
+            text-align: left;
+            padding: 12px 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .faculty-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+        }
+
+        .faculty-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .faculty-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .action-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-link {
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .edit-link {
+            background-color: #ebf5ff;
+            color: #1a73e8;
+        }
+
+        .edit-link:hover {
+            background-color: #dbeafe;
+        }
+
+        .delete-link {
+            background-color: #fff5f5;
+            color: #dc2626;
+        }
+
+        .delete-link:hover {
+            background-color: #fee2e2;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+
+        .empty-state p {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .department-badge {
+            display: inline-block;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <a href="{{ url_for('hod_dashboard', department=department) }}" class="nav-link">← Back to Dashboard</a>
+                <h1>Faculty Members</h1>
+                <span class="department-badge">{{ department }} Department</span>
+            </div>
+            <a href="{{ url_for('add_faculty') }}" class="btn btn-primary">+ Add New Faculty</a>
+        </div>
+
+        {% if faculty %}
+        <table class="faculty-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Birth Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in faculty %}
+                <tr>
+                    <td>{{ member['First Name'] }} {{ member['Last Name'] }}</td>
+                    <td>{{ member['Email'] }}</td>
+                    <td>{{ member['Birth Date'] }}</td>
+                    <td>
+                        <div class="action-links">
+                            <a href="{{ url_for('update_faculty', email=member['Email']) }}" class="action-link edit-link">Edit</a>
+                            <a href="{{ url_for('remove_faculty', department=department, email=member['Email']) }}" class="action-link delete-link">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <p>No faculty members found in this department.</p>
+            <a href="{{ url_for('add_faculty') }}" class="btn btn-primary">+ Add New Faculty</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

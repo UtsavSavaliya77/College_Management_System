@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Notifications</title>
+</head>
+<body>
+    <h1>Parent Notifications</h1>
+    <h2>Notifications Sent:</h2>
+    {% if notifications %}
+        <table border="1">
+            <tr>
+                <th>Student ID</th>
+                <th>Subject</th>
+                <th>Grade</th>
+                <th>Parent Email</th>
+            </tr>
+            {% for notification in notifications %}
+                <tr>
+                    <td>{{ notification.student_id }}</td>
+                    <td>{{ notification.subject }}</td>
+                    <td>{{ notification.grade }}</td>
+                    <td>{{ notification.parent_email }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No notifications were sent. Either no results are available, or no students scored below 50%.</p>
+    {% endif %}
+    <a href="{{ url_for('faculty_dashboard', department=department) }}">Back to Dashboard</a>
+</body>
+</html>

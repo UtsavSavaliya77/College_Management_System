@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .result-container {
+            width: 100%;
+            max-width: 500px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .result-header {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 20px;
+        }
+
+        .result-header h1 {
+            color: #2c3e50;
+            font-size: 24px;
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            font-weight: bold;
+            border: 10px solid;
+        }
+
+        .pass {
+            background-color: #48bb78;
+            color: white;
+            border-color: #2f855a;
+        }
+
+        .fail {
+            background-color: #f56565;
+            color: white;
+            border-color: #9b2c2c;
+        }
+
+        .result-message {
+            margin-bottom: 30px;
+        }
+
+        .result-message p {
+            color: #4a5568;
+            font-size: 18px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            display: inline-block;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-dashboard {
+            background-color: #1a73e8;
+            color: white;
+        }
+
+        .btn-dashboard:hover {
+            background-color: #1557b0;
+        }
+
+        .btn-retry {
+            background-color: #48bb78;
+            color: white;
+        }
+
+        .btn-retry:hover {
+            background-color: #2f855a;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <div class="result-header">
+            <h1>Exam Result</h1>
+        </div>
+
+        <div class="score-display">
+            <div class="score-circle {{ 'pass' if grade/100 >= 0.5 else 'fail' }}">
+                {{ grade }}%
+            </div>
+        </div>
+
+        <div class="result-message">
+            {% if grade/100 >= 0.5 %}
+                <p>Congratulations! You passed the exam.</p>
+            {% else %}
+                <p>Sorry, you did not pass the exam. Keep studying!</p>
+            {% endif %}
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ url_for('student_dashboard') }}" class="btn btn-dashboard">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Faculty</title>
+</head>
+<body>
+    <h1>Remove Faculty Member</h1>
+    <p>Are you sure you want to remove the faculty member with the following details?</p>
+    <table border="1">
+        <tr>
+            <td><strong>Faculty ID:</strong></td>
+            <td>{{ faculty_id }}</td>
+        </tr>
+        <tr>
+            <td><strong>Name:</strong></td>
+            <td>{{ faculty_name }}</td>
+        </tr>
+        <tr>
+            <td><strong>Email:</strong></td>
+            <td>{{ faculty_email }}</td>
+        </tr>
+    </table>
+    <br>
+    <form method="POST" action="{{ url_for('remove_faculty', department=department, faculty_id=faculty_id) }}">
+        <button type="submit">Confirm Removal</button>
+        <a href="{{ url_for('hod_dashboard', department=department) }}">Cancel</a>
+    </form>
+</body>
+</html>

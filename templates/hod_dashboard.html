@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOD Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #1a1a1a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 24px;
+        }
+
+        .department-badge {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .faculty-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faculty-table th,
+        .faculty-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .faculty-table th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .faculty-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #1a73e8;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1557b0;
+        }
+
+        .btn-edit {
+            background-color: #f0f2f5;
+            color: #1a73e8;
+        }
+
+        .btn-edit:hover {
+            background-color: #e4e6e9;
+        }
+
+        .btn-delete {
+            background-color: #fef2f2;
+            color: #dc2626;
+        }
+
+        .btn-delete:hover {
+            background-color: #fee2e2;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .logout-btn {
+            color: #666;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background-color: #f0f2f5;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #e4e6e9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>HOD Dashboard - {{ department }}</h1>
+            <span class="department-badge">Department: {{ department }}</span>
+        </div>
+
+        <a href="{{ url_for('add_faculty', department=department) }}" class="btn btn-primary">+ Add New Faculty</a>
+        <a href="{{ url_for('view_results_graph') }}" class="btn btn-primary">View Students' Results Graph</a>
+        <a href="{{ url_for('filter_students') }}" class="btn btn-primary">Filter Students by Department</a>
+
+        <table class="faculty-table">
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for faculty in faculty_list %}
+                <tr>
+                    <td>{{ faculty['First Name'] }}</td>
+                    <td>{{ faculty['Last Name'] }}</td>
+                    <td>{{ faculty['Email'] }}</td>
+                    <td class="action-buttons">
+                        <a href="{{ url_for('update_faculty', email=faculty['Email']) }}" class="btn btn-edit">Edit</a>
+                        <a href="{{ url_for('remove_faculty', department=department, email=faculty['Email']) }}"
+                            class="btn btn-delete">Remove</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+</body>
+
+</html>

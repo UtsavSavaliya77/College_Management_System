@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head of Admission Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        nav {
+            background: #f5f5f5;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        nav a {
+            color: #4CAF50;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .logout {
+            float: right;
+            color: #f44336;
+        }
+
+        .welcome {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Head of Admission Dashboard</h1>
+            <p>Welcome to the Admission Management System</p>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('view_admissions') }}">View Admissions</a>
+            <a href="{{ url_for('add_admission') }}">Add Admission</a>
+            <a href="{{ url_for('update_admission') }}">Update Admission</a>
+            <a href="{{ url_for('delete_admission') }}">Delete Admission</a>
+            <a href="{{ url_for('filter_students') }}">Filter Students by Department</a>
+            <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+        </nav>
+
+        <h2>Filter Students by Department</h2>
+        <form action="{{ url_for('filter_students') }}" method="GET">
+            <label for="department">Select Department:</label>
+            <select name="department" id="department">
+                <option value="Computer Engineering">Computer Engineering</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Electronics Engineering">Electronics Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+            </select>
+            <button type="submit">Filter</button>
+        </form>
+
+        <div class="student-list">
+            <h3>Current Students</h3>
+            {% if students %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mail ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Parent Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student['Mail ID'] }}</td>
+                        <td>{{ student['Name'] }}</td>
+                        <td>{{ student['Department'] }}</td>
+                        <td>{{ student['Parent Email'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No student records found.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>
